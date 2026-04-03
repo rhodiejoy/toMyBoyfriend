@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Question For You 💕</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe0f0, #ffd6e8, #ffecf5);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* PAGE 1 */
+  #page1 {
+    text-align: center;
+    animation: fadeIn 1s ease;
+  }
+
+  .cat-emoji {
+    font-size: 100px;
+    animation: wobble 2s infinite;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .question {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #c0396b;
+    margin: 16px 0 32px;
+    text-shadow: 1px 1px 3px #ffc0d9;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 80px;
+  }
+
+  .btn {
+    padding: 14px 36px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  #yesBtn {
+    background: linear-gradient(135deg, #ff6fa8, #ff3d7f);
+    color: white;
+    box-shadow: 0 4px 15px #ff80ab88;
+  }
+
+  #yesBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px #ff3d7faa;
+  }
+
+  #noBtn {
+    background: #f0f0f0;
+    color: #999;
+    box-shadow: 0 4px 10px #ccc;
+    position: absolute;
+    transition: all 0.15s ease;
+  }
+
+  /* PAGE 2 */
+  #page2 {
+    display: none;
+    text-align: center;
+    animation: fadeIn 1s ease;
+  }
+
+  .hearts {
+    font-size: 60px;
+    animation: pulse 1s infinite;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .love-msg {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #c0396b;
+    margin-bottom: 12px;
+  }
+
+  .sub-msg {
+    font-size: 1.1rem;
+    color: #e06090;
+  }
+
+  .floating-hearts {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 24px;
+    animation: floatUp 4s ease-in infinite;
+    opacity: 0;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+  }
+
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-5deg); }
+    50%       { transform: rotate(5deg); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.15); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: white;
+    border-radius: 32px;
+    padding: 48px 56px;
+    box-shadow: 0 10px 40px #ffb6d988;
+    position: relative;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div id="page1">
+  <div class="card">
+    <span class="cat-emoji">😿</span>
+    <div class="question">Do you love me? 🥺</div>
+    <div class="buttons">
+      <button class="btn" id="yesBtn" onclick="showLove()">Yes 💖</button>
+      <button class="btn" id="noBtn">No</button>
+    </div>
+  </div>
+</div>
+
+<!-- Page 2 -->
+<div id="page2">
+  <div class="floating-hearts" id="heartsContainer"></div>
+  <div class="card">
+    <span class="hearts">💕</span>
+    <div class="love-msg">I love you too! 💖</div>
+    <div class="sub-msg">You made the kitty so happy 😸✨<br>Thank you for loving me back! 🥰</div>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const container = document.querySelector('.buttons');
+
+  // Place No button initially to the right of Yes
+  const yesBtnRect = () => yesBtn.getBoundingClientRect();
+
+  function randomPos() {
+    const area = container.parentElement;
+    const maxX = area.offsetWidth - 100;
+    const maxY = area.offsetHeight - 50;
+    const x = Math.random() * maxX - maxX / 2;
+    const y = Math.random() * maxY - maxY / 2;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  noBtn.addEventListener('mouseenter', randomPos);
+  noBtn.addEventListener('touchstart', randomPos);
+
+  function showLove() {
+    document.getElementById('page1').style.display = 'none';
+    document.getElementById('page2').style.display = 'block';
+    spawnHearts();
+  }
+
+  function spawnHearts() {
+    const c = document.getElementById('heartsContainer');
+    const emojis = ['💖','💕','💗','💓','💝','🌸','✨'];
+    setInterval(() => {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+      h.style.fontSize = (16 + Math.random() * 24) + 'px';
+      c.appendChild(h);
+      setTimeout(() => h.remove(), 5000);
+    }, 300);
+  }
+</script>
+</body>
+</html>
